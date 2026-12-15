@@ -3,6 +3,20 @@
 Companion repository for the preprint *Counterexamples to Uniform Frobenius Risk Dominance for
 Transformed Moore–Penrose Precision Estimators* (Samuil Petkov).
 
+<!-- mathematical-illustration -->
+## Can one estimate of the inverse covariance keep up with every benchmark?
+
+Imagine measuring 18 variables on just nine samples. You want the **precision matrix**, the inverse of the population covariance. The sample covariance has no inverse, so you start with its Moore–Penrose pseudoinverse. Two populations can produce exactly the same observations, yet their precision matrices are $I$ and $8I/9$. A constant benchmark chosen separately for each population can get either answer exactly. A single rule has to decide from the data.
+
+The paper constructs bounded noise laws that change with sample size. As the dimension and sample size grow in a ratio tending to a constant above one, no transformation can make its worst-case excess **expected total squared error** vanish. This holds against linear shrinkage and scaled ridge for the scale mixture, and against arbitrary constant matrices for independent entries. The unscaled ridge question remains open here.
+
+![Mirrored distributions of squared observations shift by one level when variance increases from 1 to 9/8.](docs/intuition/motion.gif)
+
+For the paper’s nine-sample scale mixture, the highlighted level compares one observation under both laws, with 81.4% overlap obtained by summing the smaller probability at every level.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Contents
 
 | File | What it is |
